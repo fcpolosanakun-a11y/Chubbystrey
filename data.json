@@ -2188,6 +2188,40 @@
      "price": 45000
     }
    ]
+  },
+  {
+   "name": "QUIZLET",
+   "category": "Education",
+   "plans": [
+    {
+     "label": "Sharing",
+     "head": true
+    },
+    {
+     "label": "6 bulan",
+     "price": 40000
+    },
+    {
+     "label": "1 tahun",
+     "price": 80000
+    },
+    {
+     "label": "Private",
+     "head": true
+    },
+    {
+     "label": "7 hari",
+     "price": 20000
+    },
+    {
+     "label": "1 bulan",
+     "price": 40000
+    },
+    {
+     "label": "1 tahun",
+     "price": 150000
+    }
+   ]
   }
  ]
 }
