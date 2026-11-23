@@ -2222,6 +2222,44 @@
      "price": 150000
     }
    ]
+  },
+  {
+   "name": "B612 AI PHOTO & VIDEO EDITOR",
+   "category": "Editing",
+   "plans": [
+    {
+     "label": "Sharing (2-3user)",
+     "head": true
+    },
+    {
+     "label": "7 hari",
+     "price": 16000
+    },
+    {
+     "label": "14 hari",
+     "price": 28000
+    },
+    {
+     "label": "1 bulan",
+     "price": 40000
+    },
+    {
+     "label": "Private",
+     "head": true
+    },
+    {
+     "label": "7 hari",
+     "price": 25000
+    },
+    {
+     "label": "14 hari",
+     "price": 38000
+    },
+    {
+     "label": "1 bulan",
+     "price": 50000
+    }
+   ]
   }
  ]
 }
