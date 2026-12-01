@@ -2,7 +2,8 @@
 <html lang="id" data-theme="light" style="color-scheme: light;"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){var d=document.documentElement,k=null;try{k=localStorage.getItem("skin")}catch(e){}
+<script>document.write('<script src="tema.js?v='+Date.now()+'"><\/script>')</script>
+<script>(function(){var d=document.documentElement,k=null,t=window.TEMA_WEB;if(t==="lav"||t==="sun"||t==="moon")k=t;else try{k=localStorage.getItem("skin")}catch(e){}
 if(k==="sun"||k==="moon")d.setAttribute("data-skin",k);
 if(!k){d.classList.add("pend");setTimeout(function(){d.classList.remove("pend")},1800)}
 window.__dj=fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})})()</script>
@@ -441,13 +442,13 @@ function prodForm(p,i){
  '<label>Nama aplikasi<input class="f_name" value="'+esc(p.name||"")+'"></label>'+
  '<label>Kategori<select class="f_cat">'+CATS.slice(1).map(function(c){return'<option'+(c===p.category?" selected":"")+'>'+c+'</option>'}).join("")+'</select></label>'+
  '<label>Paket &amp; harga: baris biasa = judul grup (mis. 1p1u, Famplan); baris dengan | = durasi dan harga (mis. 1 Bulan | 45000); harga kosong tampil RpXX.XXX<textarea class="f_plans" rows="4" placeholder="1 Bulan | 25000">'+esc((p.plans||[]).map(function(pl){return pl.head?pl.label:pl.label+" | "+(pl.price==null?"":pl.price)}).join("\n"))+'</textarea></label></div>'}
-function themeForm(){var t=curSkin();return'<h3>Tema Web</h3><label>Tema untuk semua pengunjung<select id="a_th"><option value="lav"'+(t==="lav"?" selected":"")+'>Pretty Lavender 💜</option><option value="sun"'+(t==="sun"?" selected":"")+'>Sunny Orange 🧡</option><option value="moon"'+(t==="moon"?" selected":"")+'>Snowy Moon ❄️ (ada salju &amp; bulan)</option></select></label>'}
+function themeForm(){return'<h3>Tema Web</h3><p class="hint">Tema dipasang lewat file <b>tema.js</b> di GitHub: ubah tulisannya jadi "lav", "sun", atau "moon", lalu Commit. Bukan dari sini.</p><input type="hidden" id="a_th" value="'+esc(CONFIG.theme||"lav")+'">'}
 function discForm(){var d=dsc(),days=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],o="";days.forEach(function(n,i){o+='<option value="'+i+'"'+(i===d.day?" selected":"")+'>'+n+'</option>'});var custom=(CONFIG.discount&&CONFIG.discount.text)?CONFIG.discount.text:"";return'<h3>Diskon Mingguan</h3><label>Diskon aktif?<select id="a_dn"><option value="1"'+(d.on?" selected":"")+'>Ya</option><option value="0"'+(d.on?"":" selected")+'>Tidak</option></select></label>'+fld("Besar diskon (%)","a_dp",String(d.pct),"10")+'<label>Hari diskon (WIB)<select id="a_dd">'+o+'</select></label><label>Tulisan banner. {persen} otomatis jadi angka diskon. Kosongkan untuk tulisan bawaan<textarea id="a_dt" rows="3" placeholder="🎉 Hari Jumat diskon {persen}%! Harga di bawah sudah termasuk potongan diskon ya 💗">'+esc(custom)+'</textarea></label>'}
 function hoursForm(){var h=HRS(),act=pauseActive(h),pv=(h.pauseUntil&&act)?wibHM(h.pauseUntil).replace(".",":"):"";return'<h3>Jam Operasional (WIB)</h3>'+fld("Jam buka (HH:MM)","a_ho",h.open,"09:00")+fld("Jam tutup (HH:MM). Kalau tutup lewat tengah malam, isi mis. 02:00","a_hc",h.close,"21:00")+'<label>Status toko<select id="a_hm"><option value="0"'+(act?"":" selected")+'>Ikuti jadwal</option><option value="1"'+(act?" selected":"")+'>Close sebentar (buka lagi otomatis)</option></select></label>'+fld("Buka lagi jam (HH:MM). Kosongkan = close terus sampai kamu ubah lagi","a_hp",pv,"mis. 14:30")}
 function ghGet(){try{return JSON.parse(localStorage.getItem("gh")||"{}")}catch(e){return{}}}
 function ghf(){var g=ghGet();return'<label>GitHub repo (contoh: namakamu/chubbysstrey-web)<input id="a_gr" value="'+esc(g.repo||"")+'" placeholder="namakamu/nama-repo"></label><label>Branch (biasanya main)<input id="a_gb" value="'+esc(g.branch||"main")+'"></label><label>Token GitHub (hanya disimpan di perangkat ini)<input id="a_gt" type="password" value="'+esc(g.token||"")+'" placeholder="github_pat_..."></label><button class="btn b" type="button" id="a_cl">Hapus token dari perangkat ini</button>'}
 function openAdm(){
- adm.innerHTML='<div class="sheet"><h2>⚙️ Edit Toko</h2><p class="hint">📦 Data yang tampil: <b>'+PRODUCTS.length+' aplikasi</b>. Sumber: '+(DATA_SRC==="web"?"data.json di web ✓":"salinan cadangan di index.html ⚠ (data.json belum terbaca)")+'</p>'+fld("Nomor WhatsApp (628xxxxxxxxxx)","a_wa",CONFIG.whatsapp,"628...")+fld("Link X (Twitter)","a_x",CONFIG.x,"https://x.com/...")+fld("Link Telegram","a_tg",CONFIG.telegram,"https://t.me/...")+fld("Link Spotify (opsional, memunculkan tombol Dengarkan di Spotify)","a_sp",CONFIG.spotify,"https://open.spotify.com/...")+
+ adm.innerHTML='<div class="sheet"><h2>⚙️ Edit Toko</h2><p class="hint">📦 Data yang tampil: <b>'+PRODUCTS.length+' aplikasi</b>. Versi web: 10. Sumber: '+(DATA_SRC==="web"?"data.json di web ✓":"salinan cadangan di index.html ⚠ (data.json belum terbaca)")+'</p>'+fld("Nomor WhatsApp (628xxxxxxxxxx)","a_wa",CONFIG.whatsapp,"628...")+fld("Link X (Twitter)","a_x",CONFIG.x,"https://x.com/...")+fld("Link Telegram","a_tg",CONFIG.telegram,"https://t.me/...")+fld("Link Spotify (opsional, memunculkan tombol Dengarkan di Spotify)","a_sp",CONFIG.spotify,"https://open.spotify.com/...")+
  themeForm()+discForm()+hoursForm()+'<h3>Penyimpanan ke GitHub</h3><p class="hint">Isi sekali saja di perangkat ini. Panduan lengkap ada di file PANDUAN.</p>'+ghf()+'<h3>Produk</h3><div id="a_list">'+PRODUCTS.map(prodForm).join("")+'</div><button class="btn b" type="button" id="a_add">+ Tambah Produk</button>'+
  '<div class="btns"><button class="btn p" type="button" id="a_save">Simpan ke Web 💾</button><button class="btn b" type="button" id="a_cancel">Batal</button></div><p class="hint" id="a_msg"></p></div>';
  adm.hidden=false;
@@ -552,11 +553,11 @@ async function saveThemeOnly(k){
   if(CONFIG)CONFIG.theme=k;if(S&&S.config)S.config.theme=k;try{localStorage.setItem("skin",k)}catch(e){}
   tmsg("Tema "+TNAME[k]+" tersimpan ✓ Pengunjung akan melihatnya sekitar 1 menit lagi, setelah Vercel selesai memperbarui.")
  }catch(e){tmsg("Gagal menyimpan tema: "+((e&&e.message)||"coba lagi")+". Tema di layarmu hanya pratinjau.")}}
-function applyConfigTheme(){var t=CONFIG.theme;if(t!=="sun"&&t!=="moon")t="lav";setSkin(t,true)}
+function applyConfigTheme(){var t=window.TEMA_WEB;if(t!=="lav"&&t!=="sun"&&t!=="moon")t=CONFIG.theme;if(t!=="sun"&&t!=="moon")t="lav";setSkin(t,true)}
 function curSkin(){var a=document.documentElement.getAttribute("data-skin");return a==="sun"||a==="moon"?a:"lav"}
 setSkin(curSkin(),false);
 tb.onclick=function(e){e.stopPropagation();var o=tp.hidden;tp.hidden=!o;tb.setAttribute("aria-expanded",String(o))};
-tp.onclick=function(e){e.stopPropagation();var b=e.target.closest("button");if(!b)return;setSkin(b.dataset.k,false);saveThemeOnly(b.dataset.k);tp.hidden=true;tb.setAttribute("aria-expanded","false")};
+tp.onclick=function(e){e.stopPropagation();var b=e.target.closest("button");if(!b)return;setSkin(b.dataset.k,false);tmsg("Ini pratinjau saja. Untuk memasangnya ke web, ubah tulisan di file tema.js menjadi \""+b.dataset.k+"\" lalu Commit changes.");tp.hidden=true;tb.setAttribute("aria-expanded","false")};
 document.addEventListener("click",function(){tp.hidden=true;tb.setAttribute("aria-expanded","false")});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){tp.hidden=true;tb.setAttribute("aria-expanded","false")}});
 
