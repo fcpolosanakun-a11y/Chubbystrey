@@ -207,6 +207,7 @@ html[data-skin="moon"] .dots,html[data-skin="moon"] .hrs,html[data-skin="moon"] 
 html[data-skin="moon"] .sheet{box-shadow:0 8px 0 rgba(115,132,230,.45)}
 html[data-skin="moon"] .ap{background:var(--lav)}
 .tpop button{width:88px}
+.tmsg{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:60;width:max-content;max-width:88%;padding:10px 16px;border-radius:16px;background:#2b2b3a;color:#fff;font:500 13px/1.45 'Fredoka',system-ui;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}.tmsg.on{opacity:1}
 .disc{margin:0 0 12px;padding:10px 16px;max-width:340px;border-radius:18px;font:600 13.5px/1.45 'Fredoka';text-align:center;background:linear-gradient(135deg,#FFE6F0,#FFF3C6);border:2px dashed #FF8FB0;color:#7a3552;box-shadow:0 4px 0 rgba(255,143,176,.32)}
 .pl b.dc{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;padding-top:2px;padding-bottom:3px}
 .pl b.dc small{font-size:10px;font-weight:500;opacity:.85}
@@ -316,12 +317,14 @@ html[data-skin="moon"] #deco::before{background-image:url("data:image/svg+xml,%3
  <button class="nb" id="nx" aria-label="Berikutnya" disabled="">›</button>
 </div>
 
-<button class="tbtn" id="tbtn" aria-label="Pratinjau tema" aria-expanded="false" title="Pratinjau tema (hanya pemilik)" hidden>🎨</button>
+<button class="tbtn" id="tbtn" aria-label="Ganti dan simpan tema" aria-expanded="false" title="Ganti &amp; simpan tema (hanya pemilik)" hidden>🎨</button>
 <div class="tpop" id="tpop" role="group" aria-label="Pilih tema" hidden>
  <button type="button" data-k="lav"><span class="th"><img alt=""></span>Pretty Lavender 💜</button>
  <button type="button" data-k="sun"><span class="th"><img alt=""></span>Sunny Orange 🧡</button>
  <button type="button" data-k="moon"><span class="th"><img alt=""></span>Snowy Moon ❄️</button>
 </div>
+
+<div class="tmsg" id="tmsg" role="status"></div>
 
 <button class="gear" id="gear" aria-label="Edit toko" hidden="">⚙️</button><div class="adm" id="adm" hidden=""></div>
 
@@ -335,6 +338,7 @@ var CONFIG=S.config,PRODUCTS=S.products;
 var CATS=["All","Streaming","Editing","Education","Music","Others"];
 
 /* ===== jam operasional (WIB) ===== */
+var IS_EDIT=/[?&]edit(=|&|$)/.test(location.search),DATA_SRC="cadangan";try{localStorage.removeItem("skinPick")}catch(e){}
 var wasOpen=null;
 var wasDisc=null;
 function dsc(){var d=CONFIG.discount||{};return{on:d.on!==false,pct:Math.min(90,Math.max(1,+d.percent||10)),day:(d.day==null||d.day==="")?5:+d.day,text:(d.text&&String(d.text).trim())?String(d.text).trim():"🎉 Hari Jumat diskon {persen}%! Harga di bawah sudah termasuk potongan diskon ya 💗"}}
@@ -425,11 +429,11 @@ function toContact(){var c=document.getElementById("kontak");c.scrollIntoView({b
 go(0);
 
 /* ===== muat data terbaru dari data.json (diubah lewat panel edit) ===== */
-(window.__dj||fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})).then(function(d){try{if(d&&d.products&&d.config){S=d;CONFIG=S.config;PRODUCTS=S.products;applyLinks();draw();applyConfigTheme()}}catch(e){}document.documentElement.classList.remove("pend")});
+(window.__dj||fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})).then(function(d){try{if(d&&d.products&&d.config){S=d;CONFIG=S.config;PRODUCTS=S.products;DATA_SRC="web";applyLinks();draw();applyConfigTheme()}}catch(e){}document.documentElement.classList.remove("pend")});
 
 /* ===== MODE EDIT (hanya muncul untuk pemilik) ===== */
 var gear=document.getElementById("gear"),adm=document.getElementById("adm");
-if(/[?&]edit(=|&|$)/.test(location.search)){gear.hidden=false;document.getElementById("tbtn").hidden=false}
+if(IS_EDIT){gear.hidden=false;document.getElementById("tbtn").hidden=false}
 function val(id){return document.getElementById(id).value.trim()}
 function fld(l,id,v,ph){return'<label>'+l+'<input id="'+id+'" value="'+esc(v||"")+'" placeholder="'+esc(ph||"")+'"></label>'}
 function prodForm(p,i){
@@ -437,13 +441,13 @@ function prodForm(p,i){
  '<label>Nama aplikasi<input class="f_name" value="'+esc(p.name||"")+'"></label>'+
  '<label>Kategori<select class="f_cat">'+CATS.slice(1).map(function(c){return'<option'+(c===p.category?" selected":"")+'>'+c+'</option>'}).join("")+'</select></label>'+
  '<label>Paket &amp; harga: baris biasa = judul grup (mis. 1p1u, Famplan); baris dengan | = durasi dan harga (mis. 1 Bulan | 45000); harga kosong tampil RpXX.XXX<textarea class="f_plans" rows="4" placeholder="1 Bulan | 25000">'+esc((p.plans||[]).map(function(pl){return pl.head?pl.label:pl.label+" | "+(pl.price==null?"":pl.price)}).join("\n"))+'</textarea></label></div>'}
-function themeForm(){var t=CONFIG.theme==="sun"||CONFIG.theme==="moon"?CONFIG.theme:"lav";return'<h3>Tema Web</h3><label>Tema untuk semua pengunjung<select id="a_th"><option value="lav"'+(t==="lav"?" selected":"")+'>Pretty Lavender 💜</option><option value="sun"'+(t==="sun"?" selected":"")+'>Sunny Orange 🧡</option><option value="moon"'+(t==="moon"?" selected":"")+'>Snowy Moon ❄️ (ada salju &amp; bulan)</option></select></label>'}
+function themeForm(){var t=curSkin();return'<h3>Tema Web</h3><label>Tema untuk semua pengunjung<select id="a_th"><option value="lav"'+(t==="lav"?" selected":"")+'>Pretty Lavender 💜</option><option value="sun"'+(t==="sun"?" selected":"")+'>Sunny Orange 🧡</option><option value="moon"'+(t==="moon"?" selected":"")+'>Snowy Moon ❄️ (ada salju &amp; bulan)</option></select></label>'}
 function discForm(){var d=dsc(),days=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],o="";days.forEach(function(n,i){o+='<option value="'+i+'"'+(i===d.day?" selected":"")+'>'+n+'</option>'});var custom=(CONFIG.discount&&CONFIG.discount.text)?CONFIG.discount.text:"";return'<h3>Diskon Mingguan</h3><label>Diskon aktif?<select id="a_dn"><option value="1"'+(d.on?" selected":"")+'>Ya</option><option value="0"'+(d.on?"":" selected")+'>Tidak</option></select></label>'+fld("Besar diskon (%)","a_dp",String(d.pct),"10")+'<label>Hari diskon (WIB)<select id="a_dd">'+o+'</select></label><label>Tulisan banner. {persen} otomatis jadi angka diskon. Kosongkan untuk tulisan bawaan<textarea id="a_dt" rows="3" placeholder="🎉 Hari Jumat diskon {persen}%! Harga di bawah sudah termasuk potongan diskon ya 💗">'+esc(custom)+'</textarea></label>'}
 function hoursForm(){var h=HRS(),act=pauseActive(h),pv=(h.pauseUntil&&act)?wibHM(h.pauseUntil).replace(".",":"):"";return'<h3>Jam Operasional (WIB)</h3>'+fld("Jam buka (HH:MM)","a_ho",h.open,"09:00")+fld("Jam tutup (HH:MM). Kalau tutup lewat tengah malam, isi mis. 02:00","a_hc",h.close,"21:00")+'<label>Status toko<select id="a_hm"><option value="0"'+(act?"":" selected")+'>Ikuti jadwal</option><option value="1"'+(act?" selected":"")+'>Close sebentar (buka lagi otomatis)</option></select></label>'+fld("Buka lagi jam (HH:MM). Kosongkan = close terus sampai kamu ubah lagi","a_hp",pv,"mis. 14:30")}
 function ghGet(){try{return JSON.parse(localStorage.getItem("gh")||"{}")}catch(e){return{}}}
 function ghf(){var g=ghGet();return'<label>GitHub repo (contoh: namakamu/chubbysstrey-web)<input id="a_gr" value="'+esc(g.repo||"")+'" placeholder="namakamu/nama-repo"></label><label>Branch (biasanya main)<input id="a_gb" value="'+esc(g.branch||"main")+'"></label><label>Token GitHub (hanya disimpan di perangkat ini)<input id="a_gt" type="password" value="'+esc(g.token||"")+'" placeholder="github_pat_..."></label><button class="btn b" type="button" id="a_cl">Hapus token dari perangkat ini</button>'}
 function openAdm(){
- adm.innerHTML='<div class="sheet"><h2>⚙️ Edit Toko</h2>'+fld("Nomor WhatsApp (628xxxxxxxxxx)","a_wa",CONFIG.whatsapp,"628...")+fld("Link X (Twitter)","a_x",CONFIG.x,"https://x.com/...")+fld("Link Telegram","a_tg",CONFIG.telegram,"https://t.me/...")+fld("Link Spotify (opsional, memunculkan tombol Dengarkan di Spotify)","a_sp",CONFIG.spotify,"https://open.spotify.com/...")+
+ adm.innerHTML='<div class="sheet"><h2>⚙️ Edit Toko</h2><p class="hint">📦 Data yang tampil: <b>'+PRODUCTS.length+' aplikasi</b>. Sumber: '+(DATA_SRC==="web"?"data.json di web ✓":"salinan cadangan di index.html ⚠ (data.json belum terbaca)")+'</p>'+fld("Nomor WhatsApp (628xxxxxxxxxx)","a_wa",CONFIG.whatsapp,"628...")+fld("Link X (Twitter)","a_x",CONFIG.x,"https://x.com/...")+fld("Link Telegram","a_tg",CONFIG.telegram,"https://t.me/...")+fld("Link Spotify (opsional, memunculkan tombol Dengarkan di Spotify)","a_sp",CONFIG.spotify,"https://open.spotify.com/...")+
  themeForm()+discForm()+hoursForm()+'<h3>Penyimpanan ke GitHub</h3><p class="hint">Isi sekali saja di perangkat ini. Panduan lengkap ada di file PANDUAN.</p>'+ghf()+'<h3>Produk</h3><div id="a_list">'+PRODUCTS.map(prodForm).join("")+'</div><button class="btn b" type="button" id="a_add">+ Tambah Produk</button>'+
  '<div class="btns"><button class="btn p" type="button" id="a_save">Simpan ke Web 💾</button><button class="btn b" type="button" id="a_cancel">Batal</button></div><p class="hint" id="a_msg"></p></div>';
  adm.hidden=false;
@@ -475,7 +479,7 @@ async function saveAdm(){
   var w=await fetch(api,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},hd),body:JSON.stringify(body)});
   if(!w.ok){var er={};try{er=await w.json()}catch(e){}throw new Error(er.message||("Gagal ("+w.status+")"))}
   CONFIG=S.config;PRODUCTS=S.products;applyLinks();draw();applyConfigTheme();
-  btn.disabled=false;msg.textContent="Tersimpan ke GitHub! Web akan berubah sekitar 1 menit setelah Netlify selesai memperbarui."
+  btn.disabled=false;msg.textContent="Tersimpan ke GitHub ✓ Tema: "+({lav:"Pretty Lavender",sun:"Sunny Orange",moon:"Snowy Moon"}[CONFIG.theme]||"Pretty Lavender")+". Web akan berubah sekitar 1 menit setelah Vercel selesai memperbarui."
  }catch(e){btn.disabled=false;msg.textContent="Gagal menyimpan: "+((e&&(e.message||e.code))||"coba lagi")}
 }
 
@@ -530,11 +534,29 @@ function setSkin(k,save){
  document.querySelector(".mascot").src=MASC[k];document.getElementById("mini").src=MASC[k];
  [].forEach.call(tp.querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.k===k)});
  if(save){try{localStorage.setItem("skin",k)}catch(e){}}}
+var tmT=0,TNAME={lav:"Pretty Lavender",sun:"Sunny Orange",moon:"Snowy Moon"};
+function tmsg(t,keep){var e=document.getElementById("tmsg");e.textContent=t;e.classList.add("on");clearTimeout(tmT);if(!keep)tmT=setTimeout(function(){e.classList.remove("on")},6500)}
+async function saveThemeOnly(k){
+ var g=ghGet();
+ if(!g.repo||!g.token){tmsg("Isi repo & token GitHub dulu di ⚙️ (cukup sekali) supaya tema bisa tersimpan ke web. Sekarang ini hanya pratinjau.");return}
+ var br=g.branch||"main";tmsg("Menyimpan tema…",true);
+ try{
+  var api="https://api.github.com/repos/"+g.repo+"/contents/data.json",hd={Authorization:"Bearer "+g.token,Accept:"application/vnd.github+json"};
+  var r=await fetch(api+"?ref="+encodeURIComponent(br)+"&t="+Date.now(),{headers:hd});
+  if(!r.ok)throw new Error("GitHub menolak ("+r.status+")"+(r.status===401?": token salah atau kedaluwarsa":r.status===404?": repo atau data.json tidak ditemukan":""));
+  var j=await r.json(),data=JSON.parse(decodeURIComponent(escape(atob(String(j.content).replace(/\s/g,"")))));
+  if(!data||!data.products)throw new Error("isi data.json tidak dikenali");
+  data.config=data.config||{};data.config.theme=k;
+  var w=await fetch(api,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},hd),body:JSON.stringify({message:"Ganti tema ke "+k,branch:br,sha:j.sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,1))))})});
+  if(!w.ok){var er={};try{er=await w.json()}catch(e){}throw new Error(er.message||("Gagal ("+w.status+")"))}
+  if(CONFIG)CONFIG.theme=k;if(S&&S.config)S.config.theme=k;try{localStorage.setItem("skin",k)}catch(e){}
+  tmsg("Tema "+TNAME[k]+" tersimpan ✓ Pengunjung akan melihatnya sekitar 1 menit lagi, setelah Vercel selesai memperbarui.")
+ }catch(e){tmsg("Gagal menyimpan tema: "+((e&&e.message)||"coba lagi")+". Tema di layarmu hanya pratinjau.")}}
 function applyConfigTheme(){var t=CONFIG.theme;if(t!=="sun"&&t!=="moon")t="lav";setSkin(t,true)}
 function curSkin(){var a=document.documentElement.getAttribute("data-skin");return a==="sun"||a==="moon"?a:"lav"}
 setSkin(curSkin(),false);
 tb.onclick=function(e){e.stopPropagation();var o=tp.hidden;tp.hidden=!o;tb.setAttribute("aria-expanded",String(o))};
-tp.onclick=function(e){e.stopPropagation();var b=e.target.closest("button");if(!b)return;setSkin(b.dataset.k,false);tp.hidden=true;tb.setAttribute("aria-expanded","false")};
+tp.onclick=function(e){e.stopPropagation();var b=e.target.closest("button");if(!b)return;setSkin(b.dataset.k,false);saveThemeOnly(b.dataset.k);tp.hidden=true;tb.setAttribute("aria-expanded","false")};
 document.addEventListener("click",function(){tp.hidden=true;tb.setAttribute("aria-expanded","false")});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){tp.hidden=true;tb.setAttribute("aria-expanded","false")}});
 
