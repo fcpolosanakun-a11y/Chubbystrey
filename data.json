@@ -2306,36 +2306,6 @@
      "price": 45000
     }
    ]
-  },
-  {
-   "name": "I LOVE IMG",
-   "category": "Editing",
-   "plans": [
-    {
-     "label": "Private",
-     "head": true
-    },
-    {
-     "label": "7 hari",
-     "price": 18000
-    },
-    {
-     "label": "14 hari",
-     "price": 28000
-    },
-    {
-     "label": "1 bulan",
-     "price": 35000
-    },
-    {
-     "label": "Akun dari seller",
-     "head": true
-    },
-    {
-     "label": "Pembelian diatas 7 hari, auto-renew",
-     "head": true
-    }
-   ]
   }
  ]
 }
