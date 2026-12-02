@@ -6,4 +6,4 @@
 //    "moon" = Snowy Moon (ada salju dan bulan)
 //  Setelah itu klik Commit changes. Web berubah sekitar 1 menit.
 // ============================================================
-window.TEMA_WEB = "sun";
+window.TEMA_WEB = "lav";
