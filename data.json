@@ -13,9 +13,9 @@
   },
   "hours": {
    "open": "06:00",
-   "close": "21:30",
+   "close": "21:08",
    "closed": false,
-   "pauseUntil": 1796289300000
+   "pauseUntil": 0
   }
  },
  "products": [
