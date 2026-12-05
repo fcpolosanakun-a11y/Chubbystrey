@@ -13,7 +13,7 @@
   },
   "hours": {
    "open": "06:00",
-   "close": "21:08",
+   "close": "21:20",
    "closed": false,
    "pauseUntil": 0
   }
@@ -290,14 +290,6 @@
      "price": 30000
     },
     {
-     "label": "3 Bulan (No Renewal)",
-     "price": 69000
-    },
-    {
-     "label": "6 Bulan (No Renewal)",
-     "price": 98000
-    },
-    {
      "label": "Sharing 2u",
      "head": true
     },
@@ -310,10 +302,6 @@
      "price": 38000
     },
     {
-     "label": "3 Bulan (No Renewal )",
-     "price": 98000
-    },
-    {
      "label": "Private",
      "head": true
     },
@@ -324,10 +312,6 @@
     {
      "label": "1 Bulan",
      "price": 55000
-    },
-    {
-     "label": "3 Bulan ( No Renewal)",
-     "price": 155000
     }
    ]
   },
