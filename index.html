@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light" style="color-scheme: light;"><head>
+<html lang="id" data-theme="light" style="color-scheme: light;" translate="no"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.write('<script src="tema.js?v='+Date.now()+'"><\/script>')</script>
 <script>(function(){var d=document.documentElement,k=null,t=window.TEMA_WEB;if(t==="lav"||t==="sun"||t==="moon")k=t;else try{k=localStorage.getItem("skin")}catch(e){}
 if(k==="sun"||k==="moon")d.setAttribute("data-skin",k);
@@ -337,6 +337,10 @@ html[data-skin="moon"] #deco::before{background-image:url("data:image/svg+xml,%3
 var S=JSON.parse(document.getElementById("store").textContent);
 var CONFIG=S.config,PRODUCTS=S.products;
 var CATS=["All","Streaming","Editing","Education","Music","Others"];
+var CATMAP={"streaming":"Streaming","aliran":"Streaming","pengaliran":"Streaming","editing":"Editing","pengeditan":"Editing","penyuntingan":"Editing","edit":"Editing","education":"Education","pendidikan":"Education","edukasi":"Education","music":"Music","musik":"Music","others":"Others","other":"Others","lainnya":"Others","lain-lain":"Others","lain":"Others","yang lain":"Others","orang lain":"Others"};
+function normCat(c){var k=String(c==null?"":c).trim().toLowerCase();return CATMAP[k]||"Others"}
+function fixCats(l){(l||[]).forEach(function(p){p.category=normCat(p.category)})}
+fixCats(PRODUCTS);
 
 /* ===== jam operasional (WIB) ===== */
 var IS_EDIT=/[?&]edit(=|&|$)/.test(location.search),DATA_SRC="cadangan";try{localStorage.removeItem("skinPick")}catch(e){}
@@ -430,7 +434,7 @@ function toContact(){var c=document.getElementById("kontak");c.scrollIntoView({b
 go(0);
 
 /* ===== muat data terbaru dari data.json (diubah lewat panel edit) ===== */
-(window.__dj||fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})).then(function(d){try{if(d&&d.products&&d.config){S=d;CONFIG=S.config;PRODUCTS=S.products;DATA_SRC="web";applyLinks();draw();applyConfigTheme()}}catch(e){}document.documentElement.classList.remove("pend")});
+(window.__dj||fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})).then(function(d){try{if(d&&d.products&&d.config){S=d;CONFIG=S.config;PRODUCTS=S.products;fixCats(PRODUCTS);DATA_SRC="web";applyLinks();draw();applyConfigTheme()}}catch(e){}document.documentElement.classList.remove("pend")});
 
 /* ===== MODE EDIT (hanya muncul untuk pemilik) ===== */
 var gear=document.getElementById("gear"),adm=document.getElementById("adm");
@@ -440,7 +444,7 @@ function fld(l,id,v,ph){return'<label>'+l+'<input id="'+id+'" value="'+esc(v||""
 function prodForm(p,i){
  return '<div class="ap" data-i="'+(i==null?"":i)+'"><button class="del" type="button" onclick="this.parentNode.remove()">🗑️ Hapus</button>'+
  '<label>Nama aplikasi<input class="f_name" value="'+esc(p.name||"")+'"></label>'+
- '<label>Kategori<select class="f_cat">'+CATS.slice(1).map(function(c){return'<option'+(c===p.category?" selected":"")+'>'+c+'</option>'}).join("")+'</select></label>'+
+ '<label>Kategori<select class="f_cat">'+CATS.slice(1).map(function(c){return'<option value="'+c+'"'+(c===p.category?" selected":"")+'>'+c+'</option>'}).join("")+'</select></label>'+
  '<label>Paket &amp; harga: baris biasa = judul grup (mis. 1p1u, Famplan); baris dengan | = durasi dan harga (mis. 1 Bulan | 45000); harga kosong tampil RpXX.XXX<textarea class="f_plans" rows="4" placeholder="1 Bulan | 25000">'+esc((p.plans||[]).map(function(pl){return pl.head?pl.label:pl.label+" | "+(pl.price==null?"":pl.price)}).join("\n"))+'</textarea></label></div>'}
 function themeForm(){return'<h3>Tema Web</h3><p class="hint">Tema dipasang lewat file <b>tema.js</b> di GitHub: ubah tulisannya jadi "lav", "sun", atau "moon", lalu Commit. Bukan dari sini.</p><input type="hidden" id="a_th" value="'+esc(CONFIG.theme||"lav")+'">'}
 function discForm(){var d=dsc(),days=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],o="";days.forEach(function(n,i){o+='<option value="'+i+'"'+(i===d.day?" selected":"")+'>'+n+'</option>'});var custom=(CONFIG.discount&&CONFIG.discount.text)?CONFIG.discount.text:"";return'<h3>Diskon Mingguan</h3><label>Diskon aktif?<select id="a_dn"><option value="1"'+(d.on?" selected":"")+'>Ya</option><option value="0"'+(d.on?"":" selected")+'>Tidak</option></select></label>'+fld("Besar diskon (%)","a_dp",String(d.pct),"10")+'<label>Hari diskon (WIB)<select id="a_dd">'+o+'</select></label><label>Tulisan banner. {persen} otomatis jadi angka diskon. Kosongkan untuk tulisan bawaan<textarea id="a_dt" rows="3" placeholder="🎉 Hari Jumat diskon {persen}%! Harga di bawah sudah termasuk potongan diskon ya 💗">'+esc(custom)+'</textarea></label>'}
@@ -465,7 +469,7 @@ async function saveAdm(){
   var old=PRODUCTS[+el.dataset.i]||{};
   var plans=el.querySelector(".f_plans").value.split("\n").map(function(l){return l.trim()}).filter(Boolean).map(function(l){
    var k=l.lastIndexOf("|"),lb=k<0?l:l.slice(0,k).trim(),pr=k<0?"":l.slice(k+1).replace(/\D/g,"");return k<0?{label:l,head:true}:{label:lb||"Paket",price:pr?Number(pr):null}});
-  return{name:el.querySelector(".f_name").value.trim()||"Aplikasi",category:el.querySelector(".f_cat").value,plans:plans.length?plans:[{label:"1 Bulan",price:null}]};});
+  return{name:el.querySelector(".f_name").value.trim()||"Aplikasi",category:normCat(el.querySelector(".f_cat").value),plans:plans.length?plans:[{label:"1 Bulan",price:null}]};});
  S.config=cfg;S.products=list;
  btn.disabled=true;msg.textContent="Menyimpan...";
  try{
