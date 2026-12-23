@@ -21,7 +21,7 @@
  "products": [
   {
    "name": "NETFLIX",
-   "category": "Mengalir",
+   "category": "Streaming",
    "plans": [
     {
      "label": "1P1U",
@@ -137,7 +137,7 @@
   },
   {
    "name": "IQIYI",
-   "category": "Mengalir",
+   "category": "Streaming",
    "plans": [
     {
      "label": "Sharing Plan Standar",
@@ -191,7 +191,7 @@
   },
   {
    "name": "WETV",
-   "category": "Mengalir",
+   "category": "Streaming",
    "plans": [
     {
      "label": "Sharing",
@@ -237,7 +237,7 @@
   },
   {
    "name": "YOUKU",
-   "category": "Mengalir",
+   "category": "Streaming",
    "plans": [
     {
      "label": "Sharing",
@@ -317,7 +317,7 @@
   },
   {
    "name": "VIU",
-   "category": "Mengalir",
+   "category": "Streaming",
    "plans": [
     {
      "label": "Private Anti Limit",
@@ -375,7 +375,7 @@
   },
   {
    "name": "DISNEY+",
-   "category": "Mengalir",
+   "category": "Streaming",
    "plans": [
     {
      "label": "Sharing",
@@ -517,7 +517,7 @@
   },
   {
    "name": "AMAZON PRIME",
-   "category": "Mengalir",
+   "category": "Streaming",
    "plans": [
     {
      "label": "Sharing",
@@ -563,7 +563,7 @@
   },
   {
    "name": "BSTATION",
-   "category": "Mengalir",
+   "category": "Streaming",
    "plans": [
     {
      "label": "Sharing",
@@ -593,7 +593,7 @@
   },
   {
    "name": "HBO MAX",
-   "category": "Mengalir",
+   "category": "Streaming",
    "plans": [
     {
      "label": "Sharing",
