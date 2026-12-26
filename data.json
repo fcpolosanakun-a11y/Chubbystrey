@@ -95,7 +95,7 @@
   },
   {
    "name": "CANVA",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "Invite tim",
@@ -271,7 +271,7 @@
   },
   {
    "name": "CAPCUT",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "IOS / PC AMBIL PRIVATE YA‼️",
@@ -425,7 +425,7 @@
   },
   {
    "name": "CAMSCANNER",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "Private",
@@ -455,7 +455,7 @@
   },
   {
    "name": "GEMINI AI",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "PRIVATE ( Invite Acc customer + renewal setiap bulan )",
@@ -601,11 +601,11 @@
     },
     {
      "label": "1 Bulan (Standar)",
-     "price": 24000
+     "price": 35000
     },
     {
      "label": "1 Bulan (Ultimate)",
-     "price": 28000
+     "price": 40000
     },
     {
      "label": "Private",
@@ -613,17 +613,17 @@
     },
     {
      "label": "1 Bulan (Standar)",
-     "price": 65000
+     "price": 80000
     },
     {
      "label": "1 Bulan (Ultimate)",
-     "price": 78000
+     "price": 98000
     }
    ]
   },
   {
    "name": "SPOTIFY",
-   "category": "Musik",
+   "category": "Music",
    "plans": [
     {
      "label": "Famplan",
@@ -657,7 +657,7 @@
   },
   {
    "name": "YOUTUBE",
-   "category": "Musik",
+   "category": "Music",
    "plans": [
     {
      "label": "Famplan (Acc customer)",
@@ -695,7 +695,7 @@
   },
   {
    "name": "KILONOTES ANDROID & IPAD ONLY",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "LIFETIME",
@@ -705,7 +705,7 @@
   },
   {
    "name": "ZOOM PRO LINK",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "100p",
@@ -767,7 +767,7 @@
   },
   {
    "name": "CLAUDE AI",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Sharing 5u",
@@ -809,7 +809,7 @@
   },
   {
    "name": "SCITE AI",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Private",
@@ -831,7 +831,7 @@
   },
   {
    "name": "PAPERGUIDE",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Sharing 2u",
@@ -865,7 +865,7 @@
   },
   {
    "name": "GRAMMARLY PRO",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "SHARING (2-3U)",
@@ -915,7 +915,7 @@
   },
   {
    "name": "VSCO",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "SHARING PLUS",
@@ -937,7 +937,7 @@
   },
   {
    "name": "LIGHTROOM",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "SHARING",
@@ -951,7 +951,7 @@
   },
   {
    "name": "I LOVE PDF",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "Sharing",
@@ -985,7 +985,7 @@
   },
   {
    "name": "PROCREATE",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "IPAD LIFETIME",
@@ -999,7 +999,7 @@
   },
   {
    "name": "DAZZCAM",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "Lifetime",
@@ -1009,7 +1009,7 @@
   },
   {
    "name": "GOODNOTES",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "1 tahun (alldev)",
@@ -1035,7 +1035,7 @@
   },
   {
    "name": "WATTPAD",
-   "category": "Yang lain",
+   "category": "Others",
    "plans": [
     {
      "label": "SHARING",
@@ -1069,7 +1069,7 @@
   },
   {
    "name": "POLAR PREMIUM (ANDROID)",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "SHARING",
@@ -1083,7 +1083,7 @@
   },
   {
    "name": "KIRO AI",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Private",
@@ -1101,7 +1101,7 @@
   },
   {
    "name": "MEITU VIP BIASA",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "SHARING 2U ANDROID",
@@ -1131,7 +1131,7 @@
   },
   {
    "name": "MEITU VIP+",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "SHARING 2U ANDROID",
@@ -1161,7 +1161,7 @@
   },
   {
    "name": "MANGOTV",
-   "category": "Mengalir",
+   "category": "Streaming",
    "plans": [
     {
      "label": "SHARING 5U",
@@ -1175,7 +1175,7 @@
   },
   {
    "name": "QUIZIZ/ WAYGROUND",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Private",
@@ -1189,7 +1189,7 @@
   },
   {
    "name": "FREENOTES GARANSI 6 BULAN",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "Lifetime (android)",
@@ -1199,7 +1199,7 @@
   },
   {
    "name": "NOTION AI",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Plan Notion Plus + AI",
@@ -1237,7 +1237,7 @@
   },
   {
    "name": "GOOGLE ONE",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Private Famplan",
@@ -1263,7 +1263,7 @@
   },
   {
    "name": "QUILLBOT",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Sharing",
@@ -1285,7 +1285,7 @@
   },
   {
    "name": "CHATGPT GO",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Sharing 5u",
@@ -1315,7 +1315,7 @@
   },
   {
    "name": "CHATGPT PLUS",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Sharing 8u",
@@ -1357,7 +1357,7 @@
   },
   {
    "name": "ELICIT PRO",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "SHARING",
@@ -1395,7 +1395,7 @@
   },
   {
    "name": "NOTEBOOKLM",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Private Invite",
@@ -1409,7 +1409,7 @@
   },
   {
    "name": "KAHOOT",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Private 800P",
@@ -1443,7 +1443,7 @@
   },
   {
    "name": "SURFSHARK VPN",
-   "category": "Yang lain",
+   "category": "Others",
    "plans": [
     {
      "label": "SHARING",
@@ -1457,7 +1457,7 @@
   },
   {
    "name": "ZOOM MEETING",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "PRIVATE",
@@ -1479,7 +1479,7 @@
   },
   {
    "name": "TRELLO",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "PRIVATE",
@@ -1493,7 +1493,7 @@
   },
   {
    "name": "COURSERA",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "PRIVATE",
@@ -1515,7 +1515,7 @@
   },
   {
    "name": "ALIGHT MOTION  GARANSI 6 BULAN",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "SHARING",
@@ -1537,7 +1537,7 @@
   },
   {
    "name": "BEAUTYPLUS",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "1 Tahun Android",
@@ -1551,7 +1551,7 @@
   },
   {
    "name": "CRUNCHYROLL",
-   "category": "Mengalir",
+   "category": "Streaming",
    "plans": [
     {
      "label": "SHARING",
@@ -1573,7 +1573,7 @@
   },
   {
    "name": "PICSART PRO",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "SHARING",
@@ -1599,7 +1599,7 @@
   },
   {
    "name": "GETCONTACT",
-   "category": "Yang lain",
+   "category": "Others",
    "plans": [
     {
      "label": "1 Bulan",
@@ -1609,7 +1609,7 @@
   },
   {
    "name": "REELSHORT",
-   "category": "Mengalir",
+   "category": "Streaming",
    "plans": [
     {
      "label": "SHARING",
@@ -1623,7 +1623,7 @@
   },
   {
    "name": "APPLE MUSIC",
-   "category": "Musik",
+   "category": "Music",
    "plans": [
     {
      "label": "FAMPLAN/IMESS",
@@ -1661,7 +1661,7 @@
   },
   {
    "name": "RCTI+ SPORT",
-   "category": "Mengalir",
+   "category": "Streaming",
    "plans": [
     {
      "label": "PRIVATE",
@@ -1679,7 +1679,7 @@
   },
   {
    "name": "MELOLO PREMIUM",
-   "category": "Mengalir",
+   "category": "Streaming",
    "plans": [
     {
      "label": "SHARING",
@@ -1701,7 +1701,7 @@
   },
   {
    "name": "Duolingo",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Private Indplan (No Renew)",
@@ -1751,7 +1751,7 @@
   },
   {
    "name": "PICWISH",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "1 Tahun",
@@ -1761,7 +1761,7 @@
   },
   {
    "name": "GOOGLE FLOW",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Private",
@@ -1783,7 +1783,7 @@
   },
   {
    "name": "FACETUNE",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "Sharing 2u",
@@ -1813,7 +1813,7 @@
   },
   {
    "name": "WPS OFFICE",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "ⓘ  WPS Pro",
@@ -1859,7 +1859,7 @@
   },
   {
    "name": "STUDOCU",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Private",
@@ -1873,7 +1873,7 @@
   },
   {
    "name": "DEEZER",
-   "category": "Musik",
+   "category": "Music",
    "plans": [
     {
      "label": "Indplan (email seller only)",
@@ -1903,7 +1903,7 @@
   },
   {
    "name": "BUSUU",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Private",
@@ -1921,7 +1921,7 @@
   },
   {
    "name": "OLDROLL",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "Sharing",
@@ -1935,7 +1935,7 @@
   },
   {
    "name": "STRAVA PREMIUM",
-   "category": "Yang lain",
+   "category": "Others",
    "plans": [
     {
      "label": "1 bulan",
@@ -1957,7 +1957,7 @@
   },
   {
    "name": "MEITU",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "Sharing VIP",
@@ -2007,7 +2007,7 @@
   },
   {
    "name": "GPTZERO PREMIUM",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Sharing",
@@ -2069,7 +2069,7 @@
   },
   {
    "name": "ZEROGPT",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Sharing 2u",
@@ -2113,7 +2113,7 @@
   },
   {
    "name": "NORDVPN",
-   "category": "Yang lain",
+   "category": "Others",
    "plans": [
     {
      "label": "Sharing",
@@ -2143,7 +2143,7 @@
   },
   {
    "name": "MICROSOFT365",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "PRIVATE INVITE",
@@ -2181,7 +2181,7 @@
   },
   {
    "name": "PROCCD",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "SHARING",
@@ -2195,7 +2195,7 @@
   },
   {
    "name": "QUIZLET",
-   "category": "Pendidikan",
+   "category": "Education",
    "plans": [
     {
      "label": "Sharing",
@@ -2229,7 +2229,7 @@
   },
   {
    "name": "B612 AI PHOTO & VIDEO EDITOR",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "Sharing (2-3user)",
@@ -2267,7 +2267,7 @@
   },
   {
    "name": "SMALLPDF",
-   "category": "Pengeditan",
+   "category": "Editing",
    "plans": [
     {
      "label": "Private",
