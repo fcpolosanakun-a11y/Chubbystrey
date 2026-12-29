@@ -2,6 +2,7 @@
 <html lang="id" data-theme="light" style="color-scheme: light;" translate="no"><head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#9792cd"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Chubbysstrey">
 <script>document.write('<script src="tema.js?v='+Date.now()+'"><\/script>')</script>
 <script>(function(){var d=document.documentElement,k=null,t=window.TEMA_WEB;if(t==="lav"||t==="sun"||t==="moon")k=t;else try{k=localStorage.getItem("skin")}catch(e){}
 if(k==="sun"||k==="moon")d.setAttribute("data-skin",k);
@@ -282,6 +283,7 @@ html[data-skin="moon"] #deco::before{background-image:url("data:image/svg+xml,%3
    <button class="btn p" onclick="go(1)">Start Shopping 🛍️</button>
    <button class="btn b" onclick="toContact()">Contact Us 💌</button>
   </div>
+  <button class="btn b" id="pwaBtn" type="button" style="padding:9px 18px;font-size:14px" hidden>📲 Pasang di layar utama</button>
   <a class="btn b" id="spot" href="#" target="_blank" rel="noopener" style="padding:9px 18px;font-size:14px" hidden="">🎧 Dengarkan di Spotify</a>
   <div class="contact" id="kontak">
    <h3>Find us on ✨</h3>
@@ -537,6 +539,7 @@ function setSkin(k,save){
  if(k==="sun"||k==="moon")document.documentElement.setAttribute("data-skin",k);else document.documentElement.removeAttribute("data-skin");
  if(k==="moon")snowStart();else snowStop();
  buildDeco(k);
+ var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",k==="sun"?"#F2862B":k==="moon"?"#27336B":"#9792cd");
  document.querySelector(".mascot").src=MASC[k];document.getElementById("mini").src=MASC[k];
  [].forEach.call(tp.querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.k===k)});
  if(save){try{localStorage.setItem("skin",k)}catch(e){}}}
@@ -588,6 +591,23 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){tp.hidden=t
  b.hidden=false;ui();
  window.addEventListener("load",function(){setTimeout(function(){a.preload="auto";a.load();if(want)start()},1200)});
  if(want)bind();
+})();
+
+
+/* ===== pasang sebagai aplikasi (PWA) ===== */
+(function(){
+ var btn=document.getElementById("pwaBtn"),dp=null;
+ function standalone(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true}
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+ function show(){if(!standalone())btn.hidden=false}
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;show()});
+ window.addEventListener("appinstalled",function(){btn.hidden=true;dp=null});
+ if(ios&&!standalone())show();
+ btn.onclick=function(){
+  if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;btn.hidden=true}).catch(function(){})}
+  else if(ios){alert("Cara pasang di iPhone:\n1. Tekan tombol Bagikan (kotak dengan panah ke atas) di Safari.\n2. Pilih \"Tambah ke Layar Utama\".\n3. Tekan Tambah.")}
+  else{alert("Buka menu ⋮ di browser, lalu pilih \"Instal aplikasi\" atau \"Tambahkan ke layar utama\".")}};
+ if("serviceWorker"in navigator&&location.protocol!=="file:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 })();
 
 </script>
