@@ -2,10 +2,12 @@
 <html lang="id" data-theme="light" style="color-scheme: light;" translate="no"><head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#9792cd"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Chubbysstrey">
+<meta name="theme-color" content="#9792cd"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Chubbysstrey">
 <script>document.write('<script src="tema.js?v='+Date.now()+'"><\/script>')</script>
 <script>(function(){var d=document.documentElement,k=null,t=window.TEMA_WEB;if(t==="lav"||t==="sun"||t==="moon")k=t;else try{k=localStorage.getItem("skin")}catch(e){}
 if(k==="sun"||k==="moon")d.setAttribute("data-skin",k);
+window.__pwa=function(z){if(!document.head)return;var L=function(rel,h,ty){var e=document.querySelector('link[data-pwa="'+rel+'"]');if(!e){e=document.createElement("link");e.rel=rel;e.setAttribute("data-pwa",rel);document.head.appendChild(e)}if(ty)e.type=ty;e.href=h};L("manifest","manifest-"+z+".webmanifest");L("icon","icon-"+z+"-192.png","image/png");L("apple-touch-icon","icon-"+z+"-512.png")};
+window.__pwa(k==="sun"||k==="moon"?k:"lav");
 if(!k){d.classList.add("pend");setTimeout(function(){d.classList.remove("pend")},1800)}
 window.__dj=fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})})()</script>
 <title>Chubbysstrey ♡ Premium Apps</title>
@@ -540,6 +542,7 @@ function setSkin(k,save){
  if(k==="moon")snowStart();else snowStop();
  buildDeco(k);
  var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",k==="sun"?"#F2862B":k==="moon"?"#27336B":"#9792cd");
+ if(window.__pwa)window.__pwa(k==="sun"||k==="moon"?k:"lav");
  document.querySelector(".mascot").src=MASC[k];document.getElementById("mini").src=MASC[k];
  [].forEach.call(tp.querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.k===k)});
  if(save){try{localStorage.setItem("skin",k)}catch(e){}}}

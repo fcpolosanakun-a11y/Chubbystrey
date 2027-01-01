@@ -1,9 +1,8 @@
 // Service worker Chubbysstrey: selalu ambil versi terbaru dari internet dulu,
 // dan hanya pakai salinan tersimpan kalau sedang offline.
-var V = "chubbystrey-v1";
+var V = "chubbystrey-v2";
 self.addEventListener("install", function (e) {
   self.skipWaiting();
-  e.waitUntil(caches.open(V).then(function (c) { return c.addAll(["icon-192.png", "icon-512.png", "manifest.webmanifest"]); }).catch(function () {}));
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
